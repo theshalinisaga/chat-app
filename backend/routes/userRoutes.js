@@ -5,55 +5,51 @@ const router = express.Router();
 const supabase =
 require("../config/supabase");
 
+router.get(
+    "/all-users",
+    async (req, res) => {
 
-// ================= TEST ROUTE =================
+        try {
 
-router.get("/test", (req, res) => {
+            const {
+                data,
+                error
+            } = await supabase
+                .from("users")
+                .select(
+                    "id, username, email"
+                );
 
-    res.json({
-        message: "User Route Working 🚀"
-    });
+            if (error) {
 
-});
+                console.log(error);
 
+                return res
+                    .status(500)
+                    .json(error);
+            }
 
-// ================= GET ALL USERS =================
-
-router.get("/all-users", async (req, res) => {
-
-    try {
-
-        const {
-            data,
-            error
-        } = await supabase
-            .from("users")
-            .select(
-                "id, username, email"
+            console.log(
+                "ALL USERS:",
+                data
             );
 
-        if (error) {
+            return res
+                .status(200)
+                .json(data);
 
-            console.log(error);
+        } catch (err) {
+
+            console.log(err);
 
             return res
                 .status(500)
-                .json(error);
+                .json({
+                    message:
+                    "Server Error"
+                });
         }
-
-        res.json(data);
-
-    } catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-            message:
-                "Server Error"
-        });
     }
-
-});
-
+);
 
 module.exports = router;
