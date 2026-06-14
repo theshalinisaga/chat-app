@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/register.css";
 
 function Register() {
+     console.log("REGISTER PAGE LOADED 🚀");
 
     const navigate = useNavigate();
 
@@ -17,7 +18,7 @@ function Register() {
 
         try {
 
-            const res = await axios.get(
+            const res = await axios.post(
                "https://chat-appbackend-u7x3.onrender.com/api/auth/register",
                 {
                     username,
