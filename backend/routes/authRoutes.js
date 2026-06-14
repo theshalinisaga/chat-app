@@ -1,5 +1,4 @@
 const express = require("express");
-console.log("AUTH ROUTE FILE LOADED 🚀");
 const router = express.Router();
 
 const supabase = require("../config/supabase");
@@ -9,20 +8,19 @@ const jwt = require("jsonwebtoken");
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
 
-     console.log("REGISTER API HIT 🚀");
-    console.log(req.body);
     try {
 
         const { username, email, password } = req.body;
 
-        // HASH PASSWORD
-        const hashedPassword =
-            await bcrypt.hash(password, 10);
+        console.log("REGISTER API HIT 🚀");
+        console.log(req.body);
 
-console.log("ORIGINAL:", password);
-console.log("HASHED:", hashedPassword);
-        // SAVE HASHED PASSWORD
-        const { data, error } = await supabase
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        console.log("ORIGINAL:", password);
+        console.log("HASHED:", hashedPassword);
+
+        const result = await supabase
             .from("users")
             .insert([
                 {
@@ -33,26 +31,33 @@ console.log("HASHED:", hashedPassword);
             ])
             .select();
 
-        if (error) {
-            return res.status(500).json(error);
+        console.log("SUPABASE RESULT:", result);
+
+        if (result.error) {
+
+            console.log("SUPABASE INSERT ERROR:");
+            console.log(result.error);
+
+            return res.status(500).json(result.error);
         }
+
+        console.log("INSERT SUCCESS 🚀");
 
         return res.status(201).json({
             success: true,
-            message: "Register Success 🚀"
+            message: "Register Success 🚀",
+            user: result.data
         });
 
     } catch (err) {
 
-        console.log(err);
+        console.log("REGISTER CRASH:", err);
 
         return res.status(500).json({
             message: "Server Error"
         });
     }
 });
-
-
 // ================= LOGIN =================
 
 router.post("/login", async (req, res) => {
