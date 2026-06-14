@@ -9,6 +9,8 @@ const jwt = require("jsonwebtoken");
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
 
+     console.log("REGISTER API HIT 🚀");
+    console.log(req.body);
     try {
 
         const { username, email, password } = req.body;
