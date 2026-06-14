@@ -47,8 +47,10 @@ app.use(express.json());
 // ================= ROUTES =================
 
 const authRoutes = require("./routes/authRoutes");
+console.log("AUTH ROUTES LOADED 🚀");
 const messageRoutes = require("./routes/messageRoutes");
 const userRoutes = require("./routes/userRoutes");
+
 
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);

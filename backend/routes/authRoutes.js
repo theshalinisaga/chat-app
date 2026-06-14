@@ -1,4 +1,5 @@
 const express = require("express");
+console.log("AUTH ROUTE FILE LOADED 🚀");
 const router = express.Router();
 
 const supabase = require("../config/supabase");
@@ -46,13 +47,7 @@ console.log("HASHED:", hashedPassword);
         return res.status(500).json({
             message: "Server Error"
         });
-    }router.post("/register", async (req, res) => {
-
-    console.log("REGISTER API HIT 🚀");
-
-    console.log(req.body);
-
-});
+    }
 });
 
 
