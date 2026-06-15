@@ -29,7 +29,7 @@ const ChatWindow = ({
         try {
 
            const res = await API.get(
-    `/messages/chat/${senderId}/${receiverId}`
+    `/api/messages/chat/${senderId}/${receiverId}`
 );
 
             setMessages(
@@ -118,7 +118,7 @@ const ChatWindow = ({
             );
 
             await API.post(
-                "/messages/send",
+                "/api/messages/send",
                 msgData
             );
 
