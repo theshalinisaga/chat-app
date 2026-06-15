@@ -9,7 +9,8 @@ require("../config/supabase");
 // ================= SEND MESSAGE =================
 
 router.post("/send", async (req, res) => {
-
+    console.log("MESSAGE API HIT 🚀");
+    console.log(req.body);
     try {
 
         const {
