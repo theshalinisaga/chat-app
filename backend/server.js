@@ -13,6 +13,7 @@ const server = http.createServer(app);
 const allowedOrigins = [
   "http://localhost:3000",
   "https://chat-app-tau-sable-24.vercel.app",
+   "https://chat-29siis4vq-shalini-chatapp.vercel.app"
 
 ];
 
@@ -23,7 +24,8 @@ const io = require("socket.io")(server, {
     cors: {
         origin: [
             "http://localhost:3000",
-            "https://chat-app-tau-sable-24.vercel.app"
+            "https://chat-app-tau-sable-24.vercel.app",
+             "https://chat-29siis4vq-shalini-chatapp.vercel.app"
         ],
         methods: ["GET", "POST"],
         credentials: true
@@ -35,7 +37,8 @@ const io = require("socket.io")(server, {
 app.use(cors({
     origin: [
         "http://localhost:3000",
-        "https://chat-app-tau-sable-24.vercel.app"
+        "https://chat-app-tau-sable-24.vercel.app",
+         "https://chat-29siis4vq-shalini-chatapp.vercel.app"
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
